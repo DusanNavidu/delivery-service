@@ -4,6 +4,8 @@ import com.ecamarketplace.delivery_service.entity.Delivery;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * @author Dusan
  * @date 8/20/2026
@@ -11,5 +13,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
-    Delivery findByTrackingNumber(String trackingNumber);
+    Optional<Delivery> findByTrackingNumber(String trackingNumber);
 }

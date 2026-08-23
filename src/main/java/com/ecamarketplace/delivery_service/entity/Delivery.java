@@ -1,4 +1,5 @@
 package com.ecamarketplace.delivery_service.entity;
+import com.ecamarketplace.delivery_service.enums.DeliveryStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,11 +21,15 @@ public class Delivery {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String orderId;
+    private String itemId;
+
+    private String customerEmail;
 
     private String deliveryAddress;
 
-    private String status; // Pending, Shipped, Delivered
+    @Enumerated(EnumType.STRING)
+    private DeliveryStatus status;
 
+    @Column(unique = true)
     private String trackingNumber;
 }

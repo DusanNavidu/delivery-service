@@ -9,6 +9,6 @@ import lombok.Data;
 
 @Data
 public class DeliveryRequest {
-    private String orderId;
+    private String itemId;
     private String deliveryAddress;
 }
